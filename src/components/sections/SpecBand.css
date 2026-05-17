@@ -1,0 +1,45 @@
+/* ── Spec Band ───────────────────────────────────────── */
+.spec-band {
+  background: var(--color-canvas);
+  border-top: 1px solid var(--color-hairline);
+  padding-block: var(--space-xxl);
+}
+.spec-band__header { padding-bottom: var(--space-xl); }
+
+.spec-band__cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0;
+}
+
+.spec-cell {
+  padding: var(--space-md) var(--space-md) var(--space-md) 0;
+  border-right: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.spec-cell:last-child { border-right: none; }
+
+.spec-cell__value {
+  font-size: clamp(48px, 6vw, var(--fs-number));
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: -1.6px;
+  line-height: 1;
+}
+.spec-cell__unit {
+  color: var(--color-primary);
+}
+.spec-cell__label {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-top: var(--space-xxs);
+}
+
+@media (max-width: 640px) {
+  .spec-band__cells { grid-template-columns: repeat(2, 1fr); }
+  .spec-cell { border-bottom: 1px solid var(--color-hairline); }
+}

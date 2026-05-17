@@ -1,0 +1,104 @@
+/* ── Global Button Styles ───────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xxs);
+  font-family: var(--font-family);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  border-radius: var(--radius-none); /* Sharp — DESIGN.md spec */
+  border: 1px solid transparent;
+  height: 48px;
+  padding-inline: var(--space-md);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition-base), color var(--transition-base),
+              border-color var(--transition-base), transform 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:active { transform: scale(0.98); }
+
+/* Primary — Rosso Corsa */
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+.btn--primary:hover {
+  background: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+/* Outline on dark */
+.btn--outline {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+.btn--outline:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* Outline on light background */
+.btn--outline-light {
+  background: transparent;
+  color: var(--color-body-on-light);
+  border-color: var(--color-body-on-light);
+}
+.btn--outline-light:hover {
+  background: rgba(24,24,24,0.06);
+}
+
+/* Text / tertiary */
+.btn--text {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: transparent;
+  height: auto;
+  padding-inline: 0;
+  letter-spacing: 1.4px;
+}
+.btn--text:hover { opacity: 0.7; }
+
+/* Sizes */
+.btn--sm {
+  height: 40px;
+  padding-inline: var(--space-sm);
+  font-size: 12px;
+}
+
+/* ── Discover Link ──────────────────────────────────── */
+.discover-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: gap var(--transition-base), opacity var(--transition-base);
+  text-decoration: none;
+}
+.discover-link:hover { gap: var(--space-sm); opacity: 0.8; }
+
+.discover-link__circle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+.discover-link:hover .discover-link__circle {
+  border-color: var(--color-ink);
+  background: rgba(255,255,255,0.08);
+}

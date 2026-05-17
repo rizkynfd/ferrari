@@ -1,0 +1,111 @@
+/* ── Editorial Card ─────────────────────────────────── */
+
+.ed-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Heights */
+.ed-card { min-height: 560px; }
+.ed-card--tall { min-height: 720px; }
+
+/* Media fills the card */
+.ed-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.ed-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+.ed-card:hover .ed-card__img { transform: scale(1.03); }
+
+/* Placeholder (no image) */
+.ed-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-canvas-elevated);
+  position: relative;
+  overflow: hidden;
+}
+.ed-card__placeholder-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(218, 41, 28, 0.06) 0px,
+    rgba(218, 41, 28, 0.06) 1px,
+    transparent 1px,
+    transparent 48px
+  );
+}
+
+/* Dark variant — gradient from bottom */
+.ed-card--dark .ed-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18,18,18,0.92) 0%,
+    rgba(18,18,18,0.4) 45%,
+    transparent 70%
+  );
+}
+
+/* Light variant — subtle top-to-bottom tint */
+.ed-card--light .ed-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(255,255,255,0.88) 0%,
+    rgba(255,255,255,0.2) 50%,
+    transparent 70%
+  );
+}
+
+/* Body text — sits on top of overlay */
+.ed-card__body {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+.ed-card__label {
+  color: var(--color-muted);
+  margin-bottom: var(--space-xxs);
+}
+.ed-card--light .ed-card__label { color: var(--color-muted-soft); }
+
+.ed-card__title {
+  font-size: var(--fs-display-lg);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.36px;
+  color: var(--color-ink);
+}
+.ed-card--light .ed-card__title { color: var(--color-body-on-light); }
+
+.ed-card__desc {
+  font-size: var(--fs-body-md);
+  color: var(--color-body);
+  line-height: 1.5;
+  max-width: 420px;
+}
+.ed-card--light .ed-card__desc { color: var(--color-muted); }
+
+.ed-card__cta {
+  margin-top: var(--space-sm);
+}

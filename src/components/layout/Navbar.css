@@ -1,0 +1,188 @@
+/* ── Navbar ──────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  background: transparent;
+  transition: background var(--transition-base), backdrop-filter var(--transition-base);
+}
+
+.navbar--scrolled {
+  background: rgba(24, 24, 24, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar--menu-open {
+  background: var(--color-canvas) !important;
+  backdrop-filter: none !important;
+}
+
+/* ── Mega Menu Overlay ───────────────────────────────── */
+/* Fully independent fixed overlay — zero stacking context issues */
+.mega-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;           /* below navbar (1000), above all page content */
+  background: var(--color-canvas);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  overflow-y: auto;
+}
+.mega-menu-overlay--open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Navbar Inner ────────────────────────────────────── */
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: var(--space-xl);
+  gap: var(--space-xl);
+}
+
+/* Logo */
+.navbar__logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: var(--color-ink);
+  transition: opacity var(--transition-base);
+  position: relative;
+  z-index: 3;
+}
+.navbar__logo:hover { opacity: 0.8; }
+
+.ferrari-logo-img {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Nav list */
+.navbar__nav {
+  flex: 1;
+  position: relative;
+  z-index: 3;
+}
+
+.navbar__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.navbar__item {
+  /* Extend clickable area to full nav height */
+  padding-block: 8px;
+}
+
+.navbar__link {
+  font-size: var(--fs-nav-link);
+  font-weight: 600;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  opacity: 0.85;
+  padding-block: var(--space-xxs);
+  position: relative;
+  transition: opacity var(--transition-base);
+  display: block;
+}
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.navbar__link:hover,
+.navbar__link--active { opacity: 1; }
+.navbar__link--active::after,
+.navbar__link:hover::after { transform: scaleX(1); }
+
+/* Utils */
+.navbar__utils {
+  margin-left: auto;
+  position: relative;
+  z-index: 3;
+}
+
+/* Hamburger */
+.navbar__mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 24px;
+}
+.hamburger span {
+  display: block;
+  height: 1px;
+  background: var(--color-ink);
+  transition: transform var(--transition-base), opacity var(--transition-base);
+  transform-origin: center;
+}
+.hamburger--open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger--open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger--open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ── Mobile Nav ──────────────────────────────────────── */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: var(--color-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-16px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.mobile-nav--open {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.mobile-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  text-align: center;
+}
+.mobile-nav__link {
+  font-size: var(--fs-display-md);
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  color: var(--color-ink);
+  transition: color var(--transition-base);
+}
+.mobile-nav__link:hover { color: var(--color-primary); }
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .navbar__nav { display: none; }
+  .navbar__mobile-toggle { display: flex; }
+  .navbar__inner { padding-inline: var(--space-xs); }
+}

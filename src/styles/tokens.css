@@ -1,0 +1,84 @@
+/* =====================================================
+   FERRARI DESIGN TOKENS — sourced from DESIGN.md
+   ===================================================== */
+
+:root {
+  /* ── Colors: Brand ─────────────────────────────── */
+  --color-primary:         #da291c; /* Rosso Corsa */
+  --color-primary-active:  #b01e0a;
+  --color-primary-hover:   #9d2211;
+
+  /* ── Colors: Text ──────────────────────────────── */
+  --color-ink:             #ffffff;
+  --color-body:            #969696;
+  --color-body-strong:     #ffffff;
+  --color-body-on-light:   #181818;
+  --color-muted:           #666666;
+  --color-muted-soft:      #8f8f8f;
+  --color-on-primary:      #ffffff;
+  --color-on-dark:         #ffffff;
+  --color-on-light:        #181818;
+
+  /* ── Colors: Surface ───────────────────────────── */
+  --color-canvas:              #181818;
+  --color-canvas-elevated:     #303030;
+  --color-canvas-light:        #ffffff;
+  --color-surface-card:        #303030;
+  --color-surface-soft-light:  #f7f7f7;
+  --color-surface-strong-light:#ebebeb;
+
+  /* ── Colors: Hairlines ─────────────────────────── */
+  --color-hairline:          #303030;
+  --color-hairline-on-light: #d2d2d2;
+  --color-hairline-soft:     #ebebeb;
+
+  /* ── Colors: Semantic ──────────────────────────── */
+  --color-semantic-info:    #4c98b9;
+  --color-semantic-success: #03904a;
+  --color-semantic-warning: #f13a2c;
+
+  /* ── Spacing (8px ladder) ──────────────────────── */
+  --space-xxxs:  4px;
+  --space-xxs:   8px;
+  --space-xs:   16px;
+  --space-sm:   24px;
+  --space-md:   32px;
+  --space-lg:   48px;
+  --space-xl:   64px;
+  --space-xxl:  96px;
+  --space-super:128px;
+
+  /* ── Border Radius ─────────────────────────────── */
+  --radius-none: 0px;
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-full: 9999px;
+
+  /* ── Typography ────────────────────────────────── */
+  --font-family: 'Inter', -apple-system, system-ui, sans-serif;
+
+  --fs-display-mega:  80px;
+  --fs-display-xl:    56px;
+  --fs-display-lg:    36px;
+  --fs-display-md:    26px;
+  --fs-title-md:      18px;
+  --fs-title-sm:      16px;
+  --fs-body-md:       14px;
+  --fs-body-sm:       13px;
+  --fs-caption:       12px;
+  --fs-caption-upper: 11px;
+  --fs-button:        14px;
+  --fs-nav-link:      13px;
+  --fs-number:        80px;
+
+  /* ── Layout ────────────────────────────────────── */
+  --nav-height:    64px;
+  --max-content:   1280px;
+
+  /* ── Transitions ───────────────────────────────── */
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.45s ease;
+}

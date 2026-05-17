@@ -1,0 +1,51 @@
+/* ── Range Page ─────────────────────────────────────── */
+.range-page {
+  background: var(--color-canvas);
+  min-height: 100vh;
+  padding-top: var(--nav-height);
+}
+
+.range-page__hero {
+  padding-top: var(--space-xxl);
+  padding-bottom: var(--space-xl);
+  position: relative;
+}
+
+.range-page__title {
+  font-size: clamp(48px, 7vw, var(--fs-display-mega));
+  font-weight: 500;
+  color: var(--color-ink);
+  letter-spacing: -1.6px;
+  line-height: 1.05;
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.range-page__subtitle {
+  font-size: var(--fs-title-sm);
+  color: var(--color-body);
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.range-page__hero-line {
+  height: 1px;
+  background: var(--color-hairline);
+  margin-top: var(--space-xl);
+}
+
+.range-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--color-hairline);
+  padding-bottom: var(--space-super);
+}
+
+@media (max-width: 1024px) {
+  .range-page__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .range-page__grid { grid-template-columns: 1fr; }
+  .range-page__title { font-size: clamp(36px, 10vw, 56px); }
+}

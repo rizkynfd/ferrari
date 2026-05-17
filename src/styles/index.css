@@ -1,0 +1,45 @@
+/* =====================================================
+   GLOBAL STYLES — Utility classes + component styles
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import './tokens.css';
+@import './reset.css';
+
+/* ── Container ─────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-content);
+  margin-inline: auto;
+  padding-inline: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+  .container { padding-inline: var(--space-xs); }
+}
+
+/* ── Section labels (caption-uppercase) ────────────── */
+.section-label {
+  font-size: var(--fs-caption-upper);
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ── Reveal animation ──────────────────────────────── */
+/* Elements are always visible — animation is purely additive */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Hairline divider ──────────────────────────────── */
+.hairline {
+  width: 100%;
+  height: 1px;
+  background: var(--color-hairline);
+}
+.hairline--light {
+  background: var(--color-hairline-on-light);
+}

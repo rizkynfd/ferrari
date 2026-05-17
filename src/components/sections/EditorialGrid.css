@@ -1,0 +1,39 @@
+/* ── Editorial Grid ─────────────────────────────────── */
+.ed-grid {
+  background: var(--color-canvas);
+  padding-bottom: 0;
+}
+
+.ed-grid__header {
+  padding-top: var(--space-xxl);
+  padding-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.ed-grid__heading {
+  font-size: var(--fs-display-xl);
+  font-weight: 500;
+  color: var(--color-ink);
+  letter-spacing: -1.12px;
+  line-height: 1.1;
+}
+
+/* Flush cards — no gap */
+.ed-grid__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ed-grid__item {
+  /* Each card fills full grid cell */
+}
+
+/* First card (tall) spans full width at mobile */
+@media (max-width: 768px) {
+  .ed-grid__cards {
+    grid-template-columns: 1fr;
+  }
+  .ed-grid__heading { font-size: clamp(36px, 8vw, 56px); }
+}

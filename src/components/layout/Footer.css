@@ -1,0 +1,92 @@
+.footer {
+  background: var(--color-canvas);
+  padding-top: var(--space-xxl);
+  padding-bottom: var(--space-xl);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.footer__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-xl);
+}
+
+.footer__logo {
+  color: var(--color-ink);
+  opacity: 0.8;
+  transition: opacity var(--transition-base);
+  display: flex;
+}
+.footer__logo:hover { opacity: 1; }
+
+.footer__logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer__tagline {
+  font-size: var(--fs-display-md);
+  font-weight: 500;
+  color: var(--color-ink);
+  letter-spacing: -0.3px;
+}
+
+.footer__links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xl);
+  padding-block: var(--space-xl);
+}
+
+.footer__col-title {
+  font-size: var(--fs-caption-upper);
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.footer__col-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer__link {
+  font-size: var(--fs-body-sm);
+  color: var(--color-body);
+  transition: color var(--transition-base);
+}
+.footer__link:hover { color: var(--color-ink); }
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-xl);
+  gap: var(--space-md);
+}
+
+.footer__copy,
+.footer__disclaimer {
+  font-size: var(--fs-body-sm);
+  color: var(--color-muted);
+}
+
+.layout__main {
+  min-height: 100vh;
+}
+.layout { display: flex; flex-direction: column; }
+
+@media (max-width: 768px) {
+  .footer__links { grid-template-columns: repeat(2, 1fr); }
+  .footer__top { flex-direction: column; align-items: flex-start; gap: var(--space-xs); }
+  .footer__tagline { font-size: var(--fs-title-md); }
+  .footer__bottom { flex-direction: column; align-items: flex-start; gap: var(--space-xxs); }
+}
+@media (max-width: 480px) {
+  .footer__links { grid-template-columns: 1fr; }
+}

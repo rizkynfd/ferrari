@@ -1,0 +1,283 @@
+/* ═══════════════════════════════════════════════════════
+   EXPERIENCES PAGE — Ferrari Editorial
+   ═══════════════════════════════════════════════════════ */
+
+.exp-page {
+  background: var(--color-canvas);
+  min-height: 100vh;
+}
+
+/* ── Hero ──────────────────────────────────────────────── */
+.exp-page__hero {
+  position: relative;
+  height: 80vh;
+  min-height: 560px;
+  max-height: 800px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Dynamic background image — crossfade on hover */
+.exp-page__hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+.exp-page__hero-img--active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Cinematic gradient overlay */
+.exp-page__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(18,18,18,0.72) 0%, rgba(18,18,18,0.2) 60%, transparent 100%),
+    linear-gradient(to top,   rgba(18,18,18,1)    0%, transparent 55%);
+  z-index: 1;
+}
+
+/* Hero content */
+.exp-page__hero-content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: var(--space-xxl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 640px;
+}
+.exp-page__hero-label {
+  display: block;
+  font-size: var(--fs-caption-upper);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-xxs);
+}
+.exp-page__hero-title {
+  font-size: clamp(44px, 7vw, 80px);
+  font-weight: 500;
+  color: var(--color-ink);
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin: 0;
+}
+.exp-page__hero-subtitle {
+  font-size: clamp(15px, 1.8vw, 18px);
+  color: var(--color-body);
+  max-width: 420px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Scroll cue — animated thin line */
+.exp-page__scroll-cue {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.exp-page__scroll-cue span {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, transparent, var(--color-primary));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6) translateY(-10px); }
+  50%       { opacity: 1;   transform: scaleY(1)   translateY(0); }
+}
+
+/* ── Experience Cards ──────────────────────────────────── */
+.exp-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each card: 50/50 split panel — alternates image left/right */
+.exp-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+  border-bottom: 1px solid var(--color-hairline);
+  cursor: default;
+  transition: border-color var(--transition-base);
+}
+.exp-card--active {
+  border-color: var(--color-primary);
+}
+
+/* Alternate: even cards flip image to right */
+.exp-card:nth-child(even) .exp-card__media { order: 2; }
+.exp-card:nth-child(even) .exp-card__body  { order: 1; }
+
+/* ── Card Media Panel ──────────────────────────────────── */
+.exp-card__media {
+  position: relative;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+.exp-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1.06);
+  transition: transform 0.7s ease;
+}
+.exp-card--active .exp-card__img,
+.exp-card:hover .exp-card__img {
+  transform: scale(1);
+}
+.exp-card__media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 100%);
+  transition: opacity var(--transition-slow);
+}
+.exp-card--active .exp-card__media-overlay { opacity: 0.2; }
+
+/* Giant index number on the image */
+.exp-card__index {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  font-size: clamp(60px, 8vw, 100px);
+  font-weight: 700;
+  color: rgba(255,255,255,0.12);
+  line-height: 1;
+  letter-spacing: -3px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  transition: color var(--transition-slow);
+}
+.exp-card--active .exp-card__index,
+.exp-card:hover .exp-card__index {
+  color: rgba(218, 41, 28, 0.3);
+}
+
+/* ── Card Body Panel ───────────────────────────────────── */
+.exp-card__body {
+  display: flex;
+  align-items: center;
+  background: var(--color-canvas);
+  padding: var(--space-xxl);
+  transition: background 0.5s ease;
+}
+.exp-card--active .exp-card__body,
+.exp-card:hover .exp-card__body {
+  background: rgba(218, 41, 28, 0.05);
+}
+.exp-card__body-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 440px;
+}
+
+.exp-card__label {
+  display: block;
+  font-size: var(--fs-caption-upper);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.exp-card__title {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  color: var(--color-ink);
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin: 0;
+}
+.exp-card__desc {
+  font-size: var(--fs-title-sm);
+  color: var(--color-body);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Stats row */
+.exp-card__stats {
+  display: flex;
+  gap: var(--space-xl);
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--color-hairline);
+}
+.exp-card__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.exp-card__stat-value {
+  font-size: var(--fs-display-lg);
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+.exp-card__stat-label {
+  font-size: var(--fs-caption-upper);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Inline CTA */
+.exp-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  font-size: var(--fs-nav-link);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  opacity: 0.6;
+  transition: opacity var(--transition-base), color var(--transition-base);
+  margin-top: var(--space-xxs);
+}
+.exp-card__cta:hover {
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .exp-card__body { padding: var(--space-xl); }
+}
+
+@media (max-width: 768px) {
+  .exp-page__hero { height: 65vh; min-height: 420px; }
+
+  .exp-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .exp-card__media { height: 260px; }
+  .exp-card:nth-child(even) .exp-card__media { order: 0; }
+  .exp-card:nth-child(even) .exp-card__body  { order: 1; }
+
+  .exp-card__body { padding: var(--space-lg) var(--space-xs); }
+  .exp-card__stats { gap: var(--space-lg); }
+  .exp-card__index { font-size: 56px; }
+}

@@ -1,0 +1,177 @@
+.hero-slider {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+
+/* ── Background / Media ─────────────────────────────── */
+.hero-slider__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slider__bg--out { opacity: 0; transition: opacity 0.4s ease; }
+.hero-slider__bg--in  { opacity: 1; transition: opacity 0.4s ease; }
+
+.hero-slider__media-wrap {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.hero-slider__media-wrap--active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-slider__video,
+.hero-slider__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  position: relative;
+  z-index: 1;
+  /* Scale up slightly to crop bottom edge where watermarks typically appear */
+  transform: scale(1.08);
+  transform-origin: center top;
+}
+
+.hero-slider__fallback-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a0505 40%, #181818 100%);
+}
+
+.hero-slider__placeholder {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle racing livery–inspired diagonal pattern for placeholder slide */
+.hero-slider__pattern {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(218, 41, 28, 0.04) 0px,
+    rgba(218, 41, 28, 0.04) 1px,
+    transparent 1px,
+    transparent 60px
+  );
+}
+
+/* Cinematic vignette + bottom gradient — lets text float over photo */
+.hero-slider__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.3) 40%, transparent 70%),
+    linear-gradient(to bottom, rgba(18,18,18,0.5) 0%, transparent 30%),
+    linear-gradient(to right, rgba(18,18,18,0.3) 0%, transparent 50%);
+}
+
+/* ── Content ─────────────────────────────────────────── */
+.hero-slider__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 var(--space-xxl) var(--space-xxl);
+}
+
+.hero-slider__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 680px;
+}
+
+.hero-slider__label {
+  font-size: var(--fs-caption-upper);
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  animation: slideIn 0.6s ease forwards;
+}
+
+.hero-slider__title {
+  font-size: clamp(48px, 7vw, var(--fs-display-mega));
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1.6px;
+  color: var(--color-ink);
+  animation: slideIn 0.6s 0.08s ease both;
+}
+
+.hero-slider__subtitle {
+  font-size: var(--fs-title-md);
+  font-weight: 400;
+  color: var(--color-body);
+  line-height: 1.5;
+  animation: slideIn 0.6s 0.16s ease both;
+}
+
+.hero-slider__ctas {
+  margin-top: var(--space-sm);
+  animation: slideIn 0.6s 0.24s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Dots ────────────────────────────────────────────── */
+.hero-slider__dots {
+  position: absolute;
+  bottom: var(--space-xxl);
+  right: var(--space-xxl);
+  display: flex;
+  gap: var(--space-xxs);
+  align-items: center;
+}
+
+.hero-slider__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base), width 0.3s ease;
+}
+.hero-slider__dot--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  width: 24px;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-slider__content {
+    padding: 0 var(--space-xs) var(--space-xl);
+  }
+  .hero-slider__title {
+    font-size: clamp(36px, 9vw, 56px);
+    letter-spacing: -1px;
+  }
+  .hero-slider__dots {
+    bottom: var(--space-xl);
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
